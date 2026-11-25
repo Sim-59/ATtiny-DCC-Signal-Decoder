@@ -1,5 +1,5 @@
 // DCC extended Accessories decoder for simple HL-signals (EZMG) of DR
-// (c) Michael Hochmuth https://github.com/Sim-59                                2026-11-18
+// (c) Michael Hochmuth https://github.com/Sim-59                                2026-11-23
 // 4 output ports
 // CV reading at programming track (PT) is possible with a temporarily circuit for 60 mA load at one port
 //
@@ -101,7 +101,18 @@ NmraDcc Dcc;
 #define CV_OUT2_DIM       52   // Dimm value
 #define CV_OUT3_DIM       53   // Dimm value
 #define CV_OUT4_DIM       54   // Dimm value - Soft-Dim
- 
+
+#define RED_ON  out1_fadeIn = true; out1_fadeInSet = true; out1_fadeOut = false; Blink_out1 = false;
+#define RED_OFF out1_fadeOut = true; out1_fadeOutSet = true; out1_fadeIn = false; Blink_out1 = false;
+#define GREEN_ON out2_fadeIn = true; out2_fadeInSet = true; out2_fadeOut = false; Blink_out2 = false;
+#define GREEN_BLINK out2_fadeIn = true; out2_fadeInSet = true; out2_fadeOut = false; Blink_out2 = true; out2_on = false; // damit beim ersten Aufruf im Blinkmode "ein" erfolgt
+#define GREEN_OFF out2_fadeOut = true; out2_fadeOutSet = true; out2_fadeIn = false; Blink_out2 = false;
+#define YEL_TOP_ON out3_fadeIn = true; out3_fadeInSet = true; out3_fadeOut = false; Blink_out3 = false;
+#define YEL_TOP_BLINK out3_fadeIn = true; out3_fadeInSet = true; out3_fadeOut = false; Blink_out3 = true; out3_on = false; // damit beim ersten Aufruf im Blinkmode "ein" erfolgt
+#define YEL_TOP_OFF out3_fadeOut = true; out3_fadeOutSet = true; out3_fadeIn = false; Blink_out3 = false;
+#define YEL_BOT_ON out4_fadeIn = true; out4_fadeInSet = true; out4_fadeOut = false; Blink_out4 = false;
+#define YEL_BOT_OFF out4_fadeOut = true; out4_fadeOutSet = true; out4_fadeIn = false; Blink_out4 = false;
+
 struct CVPair {
   uint16_t CV;
   uint8_t Value;
@@ -161,23 +172,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
 
     switch (SIGN_aspect) {
     case 0:                           // Hp0 (HL13) rot
-      out1_fadeIn = true;
-      out1_fadeInSet = true;
-      out1_fadeOut = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeOut = true;
-      out3_fadeOutSet = true;
-      out3_fadeIn = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_ON
+      GREEN_OFF
+      YEL_TOP_OFF
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 0");
@@ -185,23 +184,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 1:                           // HL1 grün - Strecken-Höchstgeschw.
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeIn = true;
-      out2_fadeInSet = true;
-      out2_fadeOut = false;
-      out3_fadeOut = true;
-      out3_fadeOutSet = true;
-      out3_fadeIn = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_OFF
+      GREEN_ON
+      YEL_TOP_OFF
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 1");
@@ -209,23 +196,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 2:                           // HL3a grün-gelb - Fahrt 40 km/h, dann mit Strecken-Höchstgeschw.
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeIn = true;
-      out2_fadeInSet = true;
-      out2_fadeOut = false;
-      out3_fadeOut = true;
-      out3_fadeOutSet = true;
-      out3_fadeIn = false;
-      out4_fadeIn = true;
-      out4_fadeInSet = true;
-      out4_fadeOut = false;
+      RED_OFF
+      GREEN_ON
+      YEL_TOP_ON
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 2");
@@ -233,24 +208,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 3:                           // HL7 gelb(blink) - Fahrt auf 40 km/h reduzieren
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeIn = true;
-      out3_fadeInSet = true;
-      out3_fadeOut = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_OFF
+      GREEN_OFF
+      YEL_TOP_BLINK
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = true;
-      out3_on = false;                // damit beim ersten Aufruf im Blinkmode "ein" erfolgt
 
       #if defined DEBUG  
         Serial.println("Aspect 3");
@@ -258,24 +220,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 4:                           // HL9a gelb(blink)-gelb - Fahrt mit 40 km/h, 40 km/h erwarten
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeIn = true;
-      out3_fadeInSet = true;
-      out3_fadeOut = false;
-      out4_fadeIn = true;
-      out4_fadeInSet = true;
-      out4_fadeOut = false;
+      RED_OFF
+      GREEN_OFF
+      YEL_TOP_BLINK
+      YEL_BOT_ON
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = true;
-      out3_on = false;                // damit beim ersten Aufruf im Blinkmode "ein" erfolgt
 
       #if defined DEBUG  
         Serial.println("Aspect 4");
@@ -283,23 +232,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 5:                           // HL10 gelb-oben - Halt erwarten
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeIn = true;
-      out3_fadeInSet = true;
-      out3_fadeOut = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_OFF
+      GREEN_OFF
+      YEL_TOP_ON
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 5");
@@ -307,23 +244,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     case 6:                           // HL12a gelb-gelb - Fahrt mit 40 km/h, Halt erwarten
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeIn = true;
-      out3_fadeInSet = true;
-      out3_fadeOut = false;
-      out4_fadeIn = true;
-      out4_fadeInSet = true;
-      out4_fadeOut = false;
+      RED_OFF
+      GREEN_OFF
+      YEL_TOP_ON
+      YEL_BOT_ON
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 6");
@@ -333,23 +258,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
     case 7:                           // Option nur, wenn HL7 ... HL12a am Signal nicht genutzt werden, 
                                       // z.B. reduziertes EZMG-Ausfahrsignal mit nur Hp0, HL1, HL3a
                                       // Verdrahtung statt "Gelb oben" dann 2x Weiß für RA12
-      out1_fadeIn = true;
-      out1_fadeInSet = true;
-      out1_fadeOut = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeIn = true;
-      out3_fadeInSet = true;
-      out3_fadeOut = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_ON
+      GREEN_OFF
+      YEL_TOP_ON
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
 
       #if defined DEBUG  
         Serial.println("Aspect 7");
@@ -357,23 +270,11 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       break;
 
     default:
-      out1_fadeOut = true;
-      out1_fadeOutSet = true;
-      out1_fadeIn = false;
-      out2_fadeOut = true;
-      out2_fadeOutSet = true;
-      out2_fadeIn = false;
-      out3_fadeOut = true;
-      out3_fadeOutSet = true;
-      out3_fadeIn = false;
-      out4_fadeOut = true;
-      out4_fadeOutSet = true;
-      out4_fadeIn = false;
+      RED_OFF
+      GREEN_OFF
+      YEL_TOP_OFF
+      YEL_BOT_OFF
       fadePause = true;
-      Blink_out1 = false;
-      Blink_out2 = false;
-      Blink_out4 = false;
-      Blink_out3 = false;
       
       #if defined DEBUG  
         Serial.println("Aspect default");
