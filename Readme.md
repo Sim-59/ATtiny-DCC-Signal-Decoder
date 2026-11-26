@@ -7,7 +7,7 @@ Der **DCC-Signaldekoder** dient der Ansteuerung von Signalen mit den erweiterten
 [Michael Hochmuth](https://github.com/Sim-59)
 
 ## Hardware
-Aufbauend auf dieser [Zusatzplatine](http://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder#zusatzplatine_4-port-variante) zum ATtiny85-Digispark-Board wurde eine neue Version entwickelt. Diese [Leiterplattenvariante](https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder#multi-funktions-dekoder_4-port) für den DCC-Dekoder enthält auch den ATtiny85 und dessen Spannungsversorgung.\
+Aufbauend auf dieser [Zusatzplatine](http://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder#zusatzplatine_4-port-variante) zum ATtiny85-Digispark-Board wurde eine neue Version entwickelt. Dieser komplette [DCC-Dekoder](https://simandit.de/simwiki/doku.php?id=modellbahn:umbauten:dcc-dekoder#multi-funktions-dekoder_4-port) enthält auch den ATtiny85 und dessen Spannungsversorgung.\
 Mit Transistoren für die Funktionsausgänge wird die gleichgerichtete Gleisspannung geschaltet. Die Funktionsausgänge unterstützen Dimmen und Fade-In und FadeOut sowie Blinken.\
 Zur Erzeugung des ACK-Signals ist ein Anschluss vorgesehen, der vorübergehend zum Lesens der CVs durch einen Schalter oder Jumper überbrückt werden kann. Es wird dann ein zusätzlicher Lastwiderstand an diesem Port zugeschaltet. CV-Schreiben ist auch ohne diese Zuschaltung möglich.
 
