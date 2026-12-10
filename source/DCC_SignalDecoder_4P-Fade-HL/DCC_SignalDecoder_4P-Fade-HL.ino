@@ -1,5 +1,5 @@
 // DCC extended Accessories decoder for simple HL-signals (EZMG) of DR
-// (c) Michael Hochmuth https://github.com/Sim-59                                2026-11-23
+// (c) Michael Hochmuth https://github.com/Sim-59                                2026-12-08
 // 4 output ports
 // CV reading at programming track (PT) is possible with a temporarily circuit for 60 mA load at one port
 //
@@ -41,6 +41,8 @@
 //       +--+-+-+-+------ 5 bit for dim value für LV, LR, AUX1, AUX2, PB3 (AUX2) no PWM -> Soft-Dim in Loop
 //                        Bit0 ... Bit4  (0 ... 31) 1=dark to 31=full brightness, 0 is set to 1
 //
+// CV64 Sub-Versionsnummer
+//
 // writing to CV8 is resetting the decoder
 //    CV1 = 1 default accessory address-LSB 
 //    CV9 = 0 default accessory address-MSB 
@@ -64,6 +66,9 @@
 #include <NmraDcc.h>
 NmraDcc Dcc;
 
+#define MAN_VERSION       60   // used in init call, is read in CV#7
+#define SUB_VERSION       12
+
 //define the destination board
 //#define UNO
 
@@ -86,8 +91,6 @@ NmraDcc Dcc;
   #define PORT_OUT4       3     // vi - yellow LED bottom   (gn - green LED) - SoftDim, optinal ACK
 #endif
 
-#define MAN_VERSION       62   // used in init call, is read in CV#7
-
 #define CV_BLINK_PERIOD   34   // blink period in 0.1s
 #define CV_BLINK_PERC     35   // blink percentage
 #define CV_FADE_OUT1      36   // Fade time out1 - red
@@ -101,6 +104,8 @@ NmraDcc Dcc;
 #define CV_OUT2_DIM       52   // Dimm value
 #define CV_OUT3_DIM       53   // Dimm value
 #define CV_OUT4_DIM       54   // Dimm value - Soft-Dim
+
+#define CV_SUB_VERSION    64
 
 #define RED_ON  out1_fadeIn = true; out1_fadeInSet = true; out1_fadeOut = false; Blink_out1 = false;
 #define RED_OFF out1_fadeOut = true; out1_fadeOutSet = true; out1_fadeIn = false; Blink_out1 = false;
@@ -301,6 +306,7 @@ CVPair FactoryDefaultCVs[] = {
   {CV_OUT2_DIM,15},
   {CV_OUT3_DIM,15},
   {CV_OUT4_DIM,15},
+  {CV_SUB_VERSION,SUB_VERSION},
 };
 
 //uint8_t FactoryDefaultCVIndex = sizeof(FactoryDefaultCVs) / sizeof(CVPair);
