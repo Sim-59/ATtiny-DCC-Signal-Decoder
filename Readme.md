@@ -16,6 +16,8 @@ Der Arduino-Sketch verwendet die [NmraDcc-Bibliothek](https://github.com/mrrwa/N
 Es wird das erweiterte DCC-Paket-Format für Zubehör - Extended Accessory Decoder Control Packet Format - verwendet. Damit sind in den meisten Systemen, z.B. DCC-Ex, 32 Signalbegriffe möglich.
 Der Dekoder nutzt eine DCC-Zubehöradresse im Output-Address-Mode. 
 
+Über Konfigurationsregister können die Ausgänge zu 8 möglichen Signalbegriffen zugeordnet werden. Standardmäßig ist ein EZMG-Signal konfiguriert.
+
 Folgende HL-Signal-Begriffe sind mit den 4 LEDs (statisch und blinkend) für eine Nebenbahn-Strecke möglich:
 - Hp0  - Halt (Hl13)
 - Hl1  - Fahrt mit Streckenhöchstgeschwindigkeit
