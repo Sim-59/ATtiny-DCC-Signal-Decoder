@@ -1,1 +1,58 @@
-
+<decoder manu="Sim&IT" type="Signal-4P" web="https://github.com/Sim-59/ATtiny-DCC-Signal-Decoder">
+  <remark text=" REV 1.0 Dec 2026 by Michael Hochmuth"/>
+  <cvbyte nr="1" cat="address" desc="Accessory address-LSB" info="LSB for decoder address, 8 bit"/>
+  <cvbyte nr="7" cat="version" desc="Manufacturer Version No" info="Read only"/>
+  <cvbyte nr="64" cat="version" desc="Sub Version No" info="Version of the release"/>
+  <cvbyte nr="8" cat="manufacturer" desc="Manufacturer ID" info="Write to this cv makes a factory reset"/>
+  <cvbyte nr="9" cat="address" desc="Accessory address-MSB" info="MSB for decoder address, 8 bit."/>
+  <cvbyte nr="29" cat="config" desc="Configuration" info="Menu--&gt;DIP">
+    <adip id="cv29">
+      <dipgroup caption="Configuration" type="1" ori="1" mask="48">
+        <dipvalue name="Decoder Address Mode" value="64"/>
+        <dipvalue name="Accessory Decoder Mode" value="128"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>
+  <cvbyte nr="34" cat="blinking" desc="Blink periode" info="5 bit, value * 100 ms"/>
+  <cvbyte nr="35" cat="blinking" desc="Blink percent" info="2 ... 98, on value in percent"/>
+  <cvbyte nr="36" cat="fading" desc="Fade in/out value OUT1" info="5 bit for fading (expected time is this value multiplied with dim value in milliseconds)"/>
+  <cvbyte nr="37" cat="fading" desc="Fade in/out value OUT2" info="5 bit for fading (expected time is this value multiplied with dim value in milliseconds)"/>
+  <cvbyte nr="38" cat="fading" desc="Fade in/out value OUT3" info="5 bit for fading (expected time is this value multiplied with dim value in milliseconds)"/>
+  <cvbyte nr="39" cat="fading" desc="Fade in/out value OUT4" info="5 bit for fading (expected time is this value multiplied with dim value in milliseconds)"/>
+  <cvbyte nr="49" cat="fading" desc="Fade config, special for EZMG" info="Menu--&gt;DIP">
+    <adip id="cv49">
+      <dipgroup caption="Fade Pause" type="1" ori="1" mask="48">
+        <dipvalue name="Suppress the pause before the red fade-in" value="1"/>
+        <dipvalue name="Fade-out of green and yellow after the red fade-in" value="2"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>
+  <cvbyte nr="50" cat="fading" desc="Pause before fade in" info="Pause for fade-in after aspect command in 25 milliseconds"/>
+  <cvbyte nr="51" cat="dimming" desc="Dim value OUT1" info="5 bit for dimming the output"/>
+  <cvbyte nr="52" cat="dimming" desc="Dim value OUT2" info="5 bit for dimming the output"/>
+  <cvbyte nr="53" cat="dimming" desc="Dim value OUT3" info="5 bit for dimming the output"/>
+  <cvbyte nr="54" cat="dimming" desc="Dim value OUT4" info="5 bit for dimming the output"/>
+  <cvbyte nr="112" cat="aspects" desc="Aspect 0 configuration" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4">
+    <adip id="cv112">
+      <dipgroup caption="Outputs" type="1" ori="1" mask="48">
+        <dipvalue name="OUT1" value="1"/>
+        <dipvalue name="OUT2" value="2"/>
+        <dipvalue name="OUT3" value="4"/>
+        <dipvalue name="OUT4" value="8"/>
+      </dipgroup>
+      <dipgroup caption="Add Blinking" type="1" ori="1" mask="48">
+        <dipvalue name="" value="16"/>
+        <dipvalue name="" value="32"/>
+        <dipvalue name="" value="64"/>
+        <dipvalue name="" value="128"/>
+      </dipgroup>
+    </adip>
+  </cvbyte>
+  <cvbyte nr="113" cat="aspects" desc="Aspect 1 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="114" cat="aspects" desc="Aspect 2 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="115" cat="aspects" desc="Aspect 3 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="116" cat="aspects" desc="Aspect 4 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="117" cat="aspects" desc="Aspect 5 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="118" cat="aspects" desc="Aspect 6 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="119" cat="aspects" desc="Aspect 7 configuration" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+</decoder>
